@@ -7,11 +7,22 @@ A suite of original **Burp Suite** extensions (Montoya API) targeting modern att
 | Module | Focus | State |
 | --- | --- | --- |
 | **charwarp** | Charset best-fit / Unicode normalization injection (filter & WAF bypass) | shipped |
-| quicverge | HTTP/3 downgrade and QUIC desync probing | planned |
-| streampry | Server-Sent Events (SSE) attack workbench | planned |
-| graphreach | GraphQL field-by-role authorization differential | planned |
-| protopry | gRPC-Web / Connect-RPC editor and scanner | planned |
-| massforge | Mass assignment radar | planned |
+| **quicverge** | HTTP/3 advertisement and downgrade-desync surfacing | shipped |
+| **streampry** | Server-Sent Events (SSE) parsing and risk surfacing | shipped |
+| **graphreach** | GraphQL endpoint, introspection and field-exposure analysis | shipped |
+| **protopry** | gRPC-Web framing and protobuf wire decoding | shipped |
+| **massforge** | JSON mass assignment radar | shipped |
+
+Each module ships as its own loadable jar under `<module>/build/libs/<module>.jar`.
+
+## Modules
+
+- **charwarp** — active scan check for charset best-fit and Unicode normalization filter bypass.
+- **quicverge** — passive surfacing of HTTP/3 (Alt-Svc) advertisement, with downgrade-desync probe templates and a response differential heuristic.
+- **streampry** — spec-compliant Server-Sent Events parser with cross-origin and reflected-input risk checks.
+- **graphreach** — GraphQL endpoint and introspection detection with a field-level authorization differential core.
+- **protopry** — gRPC-Web frame codec and protobuf wire decoder that surface otherwise opaque binary RPC traffic.
+- **massforge** — active JSON mass assignment radar that injects privileged fields and detects server acceptance.
 
 ## charwarp
 
